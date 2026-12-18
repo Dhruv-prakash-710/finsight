@@ -1,0 +1,1 @@
+# FinSight Python Analytics Package
