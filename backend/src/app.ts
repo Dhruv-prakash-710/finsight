@@ -21,10 +21,17 @@ export function createApp() {
 
   app.set('trust proxy', 1);
 
-  app.use(helmet());
+  app.use(helmet({ contentSecurityPolicy: false }));
+  const allowedOrigins = env.CORS_ORIGIN.split(',').map((s) => s.trim());
+  if (process.env.VERCEL_URL) {
+    allowedOrigins.push(`https://${process.env.VERCEL_URL}`);
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    allowedOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  }
   app.use(
     cors({
-      origin: env.CORS_ORIGIN.split(',').map((s) => s.trim()),
+      origin: allowedOrigins,
       credentials: true,
     }),
   );

@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "installCommand": "npm --prefix backend install && npm --prefix frontend install",
+  "buildCommand": "sh -c 'cd backend && npx prisma generate && if [ -n \"$DATABASE_URL\" ]; then npx prisma migrate deploy && npm run prisma:seed; fi && npm run build && cd ../frontend && npm run build'",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "backend/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
